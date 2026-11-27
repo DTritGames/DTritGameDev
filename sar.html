@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunshine and Rainbows | dtritgamedev</title>
+  <link rel="stylesheet" href="style.css?v=3" />
+  <style>
+    /* ---------- Itch embed, centered on its own ---------- */
+    .embed-solo {
+      display: flex;
+      justify-content: center;
+      max-width: 1000px;
+      margin: 0 auto 30px auto;
+    }
+
+    .embed-solo .steam-embed {
+      width: 100%;
+      max-width: 552px;
+      margin: 0;
+    }
+
+    /* ---------- Three gifs side by side (never stacks) ---------- */
+    .tech-art-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto 20px auto;
+    }
+
+    .tech-art-trio img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 15px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (max-width: 480px) {
+      .tech-art-trio { gap: 8px; }
+      .tech-art-trio img { border-radius: 8px; }
+    }
+  </style>
+</head>
+<body class="project-page" data-base="">
+  <div class="background-container">
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <div class="background-overlay"></div>
+  </div>
+
+  <main>
+    <nav class="back-row"><a class="back-link" href="index.html">&larr; All Projects</a></nav>
+
+    <div class="game-section">
+      <h1 class="project-title">Sunshine and Rainbows (lead mechanic/level designer, programmer, writer)</h1>
+      <p><!-- TODO: intro line --></p>
+
+      <div class="embed-solo">
+        <div class="steam-embed">
+          <iframe
+            frameborder="0" width="552" height="167"
+            data-src="https://itch.io/embed/5385476"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+
+      <p>I served as level designer, mechanic designer, writer, and programmer for Sunshine and Rainbows, a game jame project where the player completes joyful objectives that hold a dark secret.</p>
+
+      <h4 class="tech-art-heading">Playtesting Room-Based Objectives</h4>
+      <div class="tech-art-trio">
+        <img src="Gifs/SAR2.gif" alt="Sunshine and Rainbows gameplay 2">
+        <img src="Gifs/SAR1.gif" alt="Sunshine and Rainbows gameplay 1">
+        <img src="Gifs/SAR3.gif" alt="Sunshine and Rainbows gameplay 3">
+      </div>
+      <p>Each of the rooms Sunshine and Rainbows has a different objective, whether its defeating enemies, finding plushies, or playing pianos.
+        To aid my own design and allow other designers to add objectives without writing code, I developed a robust objective system.
+        Whenever the player enters a room, the main character blueprint finds all actors of class "Interactable" in that room and stores them in an array.
+        Each of these interactables has their own completion state that then tells the main character blueprint to remove it from the array and check if the array is empty.
+        Adding a new objective is as simple as adding an object of class "Interactable" into the room.
+        Using this system, I able to rapidly interate on rooms by setting objectives, playtesting, and immediately adjusting the objectives and playtesting again.
+        For example, an early version of the game had one enemy in the maze that also hid many collectibles. 
+        However playtesters became frustrated when this enemy would escape to other parts of the maze and felt it didn't fit the mood of the mission.
+        To change the objective I simply switched the enemy with another interactable (I used the plushie which I hid in the maze and asked the player to find).
+      </p>
+
+      <h4 class="tech-art-heading">Time Pressure and Collaboration</h4>
+      <div class="tech-art-pair">
+        <img src="Images/Art/SARimg1.png" alt="Sunshine and Rainbows image 1">
+        <img src="Images/Art/SARimg2.png" alt="Sunshine and Rainbows image 2">
+      </div>
+      <p>On top of only having 72 hours to complete the game, many of the team members (myself included) had midterms coming up.
+        To make sure our team stay on top of things and didn't waste any time, we created a pipeline for development in our Discord server.
+        Although many of our team members specialized in specific areas, we all had some interdiscplinary skills and thus could help out with other departments.
+        At certain intervals, the team would create a task list based on our goals for the next interval.
+        Them team members would claim tasks until all were taken and have one other team they could reach out to for assistance with that task.
+        We would then all complete our tasks and then meet up to create the next task list.
+        This structure helped organized our workflow but was also unpredictable as some tasks could take much longer or introduce bugs.
+        However when one member completed their task, they could assist the other team member who was also working in their department. 
+      </p>
+
+      <h4 class="tech-art-heading">Lessons Learned</h4>
+      <p>Sunshine and Rainbows taught me to develop tools that make playtesting easy.
+         By creating design tools, I was able to quickly iterate on designs and make immediate changes based on player feedback.
+         I also learn about team organization and working under time pressure.
+         Have an organized delegation of tasks helped keep our team on pace and having a support system helped prevent bottlenecks.
+      </p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="reveal.js"></script>
+  <script src="embeds.js"></script>
+</body>
+</html>
