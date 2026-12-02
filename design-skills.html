@@ -100,7 +100,6 @@
     </div>
 
     <h1 class="project-title" style="margin-top: 20px;">Game Design Skills and Examples</h1>
-    <p>Mechanic design, level design, playtesting and iteration</p>
 
     <!-- Gameplay systems -->
     <section class="game-section skill-section">
@@ -123,7 +122,7 @@
           When the player attempts to destroy a node, the puzzle manager checks if the move is valid and, if it is, updates the puzzle and calls <strong>feedback</strong> functions in the parent enemy (node is destroyed, particle effects, enemy dies, etc.).</li>
       </ol>
 
-      <h4 class="tech-art-heading">Changes Made After Playtesting</h4>
+      <h4 class="tech-art-heading">Changes Made During Playtesting</h4>
       <p>After completing the system, I <strong>playtested</strong> and <strong>iterated</strong> on it. Here are some changes I made based on my observations:</p>
       <ul class="skill-list">
         <li>Players would often miss nodes when clicking. To improve the experience, I created a function that finds the nearest valid node to where the player clicked.
@@ -156,7 +155,7 @@
         <li><strong>Ground slam:</strong> the player can slam into the ground and bounce back up to a slightly higher height.</li>
       </ol>
 
-      <h4 class="tech-art-heading">Changes Made After Playtesting</h4>
+      <h4 class="tech-art-heading">Changes Made During Playtesting</h4>
       <p>I designed levels to showcase these mechanics, but also tweaked each one to fit with the others based on <strong>playtester feedback</strong>. Here are some changes I made:</p>
       <ul class="skill-list">
         <li>Some players struggled to aim accurately while falling. I used <strong>time dilation</strong> to slow down time while aiming and ran several tests to find the right amount of dilation that allowed players to aim accurately but didn't abruptly stop the action of the game.</li>
@@ -184,7 +183,7 @@
         Interactable objects in the level included keys and locks, dark energy blocking doorways, and switches that open and close gates elsewhere in the level.
         To create all of these elements, I built an <strong>interaction interface</strong> where interactable objects trigger an interaction function that can be <strong>overridden with custom behavior</strong> (e.g. adding a key to the player's inventory or opening gates).</p>
 
-      <h4 class="tech-art-heading">Changes Made After Playtesting</h4>
+      <h4 class="tech-art-heading">Changes Made During Playtesting</h4>
       <ul class="skill-list">
         <li>Players sometimes struggled to see interactable elements due to the unique <strong>camera system</strong>. I added an indicator on the <strong>compass</strong> to show which rooms had interactable elements.</li>
         <li>Some players didn't realize anything changed when they flipped a switch. I designed the level so that the first time a switch is flipped, the player sees a gate open and hears a <strong>distinct sound</strong>.
@@ -209,7 +208,7 @@
         The third level includes <strong>moving platforms</strong> that the player must jump on to reach enemies. These platforms can also be used to dodge attacks.
         The fourth level takes place on a moving train and requires the player to jump over railroad supports.</p>
 
-      <h4 class="tech-art-heading">Changes Made After Playtesting</h4>
+      <h4 class="tech-art-heading">Changes Made During Playtesting</h4>
       <ul class="skill-list">
         <li>Players struggled to know where they would land due to the camera angle. I moved the camera to a <strong>top-down angle</strong> whenever the player is in the air.
           <strong>Missed jumps reduced by about 50%</strong> after this change.</li>
@@ -256,7 +255,7 @@
       <p>The levels in The Reflection explore <strong>retro-reflective geometry</strong>. The player can jump into a reflective plane to enter an <strong>inverted version of the level</strong>,
         leading to interesting <strong>combat and platforming</strong> situations.</p>
 
-      <h4 class="tech-art-heading">Changes Made After Playtesting</h4>
+      <h4 class="tech-art-heading">Changes Made During Playtesting</h4>
       <ul class="skill-list">
         <li>In the first level, many players struggled to understand the reflection mechanic. To teach the player, I created a <strong>tutorial level</strong> that shows the level from a <strong>side-scrolling view</strong> and requires the player to use the reflection mechanic to reach the end.</li>
       </ul>
