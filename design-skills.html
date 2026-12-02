@@ -35,8 +35,13 @@
       border-radius: 12px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
     }
+    /* Sections with fewer GIFs */
+    .gif-row.one { grid-template-columns: 1fr; max-width: 640px; }
+    .gif-row.one img { aspect-ratio: auto; }
+    .gif-row.two { grid-template-columns: repeat(2, 1fr); max-width: 860px; }
     @media (max-width: 700px) {
-      .gif-row { grid-template-columns: 1fr; }
+      .gif-row,
+      .gif-row.two { grid-template-columns: 1fr; }
     }
 
     .skill-section p + p,
@@ -143,10 +148,8 @@
       <p class="skill-tags">Player movement, combat attacks, chaining moves</p>
 
       <h4 class="tech-art-heading">Example: Dual-Purpose Movement/Combat Mechanics</h4>
-      <div class="gif-row">
-        <img src="Gifs/BPv2_rooftop-fight.gif" alt="Broken Peaces: rooftop fight" loading="lazy">
-        <img src="Gifs/BPv2_bridge-crossing.gif" alt="Broken Peaces: bridge crossing" loading="lazy">
-        <img src="Gifs/BPv2_rooftop-brawl.gif" alt="Broken Peaces: rooftop brawl" loading="lazy">
+      <div class="gif-row one">
+        <img src="Gifs/broken-peaces-20-28s.gif" alt="Broken Peaces gameplay" loading="lazy">
       </div>
       <p>For Broken Peaces, I was tasked with designing 3 versatile <strong>movement mechanics</strong> that also served as <strong>combat options</strong>. These mechanics were:</p>
       <ol class="skill-list">
@@ -174,10 +177,8 @@
       <p class="skill-tags">Environmental puzzles, interactive level design</p>
 
       <h4 class="tech-art-heading">Example: Interactive Elements in Level Design</h4>
-      <div class="gif-row">
+      <div class="gif-row one">
         <img src="Gifs/innerdemons.gif" alt="The Inner Demons gameplay" loading="lazy">
-        <img src="Images/Art/InnerDemonsWide.jpg" alt="The Inner Demons environment" loading="lazy">
-        <img src="Images/Art/InnerDemons2.jpg" alt="The Inner Demons environment" loading="lazy">
       </div>
       <p>For The Inner Demons, I designed <strong>environmental puzzles</strong> that required the player to demonstrate their understanding of the space.
         Interactable objects in the level included keys and locks, dark energy blocking doorways, and switches that open and close gates elsewhere in the level.
@@ -199,10 +200,8 @@
       <p class="skill-tags">Combat level design, dynamic battlefields</p>
 
       <h4 class="tech-art-heading">Example: Designing Dynamic Combat Spaces</h4>
-      <div class="gif-row">
+      <div class="gif-row one">
         <img src="Gifs/hanhee1.gif" alt="Terminal V gameplay" loading="lazy">
-        <img src="Images/ss_c26ba4ecfa49aed969d340c4d8822034fa1cc249.600x338.jpg" alt="Terminal V combat space" loading="lazy">
-        <img src="Images/ss_24bc33ee7c980a958b8a0e7a8d928ee4cb1b96d6.600x338.jpg" alt="Terminal V combat space" loading="lazy">
       </div>
       <p>For Terminal V, I designed <strong>combat spaces</strong> that required players to juggle <strong>environmental hazards</strong> and enemy attacks.
         The third level includes <strong>moving platforms</strong> that the player must jump on to reach enemies. These platforms can also be used to dodge attacks.
