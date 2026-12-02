@@ -117,18 +117,18 @@
         <img src="Gifs/NSv1_slash-chase.gif" alt="Node Strike: slashing through nodes" loading="lazy">
         <img src="Gifs/NSv1_sword-fight.gif" alt="Node Strike: solving a puzzle mid-fight" loading="lazy">
       </div>
-      <p>The most complex system I built is the <strong>puzzle-combat system</strong> from Node Strike, my 2-year <strong>solo project</strong>.
+      <p>The most complex system I built is the <strong>puzzle-combat system</strong> from Node Strike, my 2-year solo project.
         In Node Strike, players kill enemies by finding the correct order to destroy nodes in a grid.
         The puzzle-combat system has two components:</p>
       <ol class="skill-list">
-        <li><strong>Procedural puzzle generation:</strong> Using <strong>graph theory</strong>, I built an <strong>algorithm</strong> to randomly generate solvable puzzles at <strong>runtime</strong>.
+        <li><strong>Procedural puzzle generation:</strong> Using <strong>graph theory</strong>, I built an algorithm to randomly generate solvable puzzles at runtime.
           To ensure all puzzles have solutions, the algorithm starts with the solution (the last node destroyed) and works backwards to build the puzzle around it.</li>
-        <li><strong>Player interaction:</strong> To allow the player to interact with the puzzle, I built multiple <strong>interfaces</strong> into the puzzle manager.
-          When the player attempts to destroy a node, the puzzle manager checks if the move is valid and, if it is, updates the puzzle and calls <strong>feedback</strong> functions in the parent enemy (node is destroyed, particle effects, enemy dies, etc.).</li>
+        <li><strong>Player interaction:</strong> To allow the player to interact with the puzzle, I built multiple interfaces into the puzzle manager.
+          When the player attempts to destroy a node, the puzzle manager checks if the move is valid and, if it is, updates the puzzle and calls feedback functions in the parent enemy (node is destroyed, particle effects, enemy dies, etc.).</li>
       </ol>
 
       <h4 class="tech-art-heading">Changes Made During Playtesting</h4>
-      <p>After completing the system, I <strong>playtested</strong> and <strong>iterated</strong> on it. Here are some changes I made based on my observations:</p>
+      <p>After completing the system, I playtested and iterated on it. Here are some changes I made based on my observations:</p>
       <ul class="skill-list">
         <li>Players would often miss nodes when clicking. To improve the experience, I created a function that finds the nearest valid node to where the player clicked.
           This means if players accidentally click on an invalid node or outside the puzzle, their input is redirected to the nearest valid node instead.
@@ -136,7 +136,7 @@
         <li>In some rare cases, players would die from other enemy attacks while solving a puzzle. To fix this, I added a <strong>bullet time</strong> effect where time slows down and the player becomes invincible while solving a puzzle.
           Afterwards, players no longer encountered these frustrating situations.</li>
         <li>Players would sometimes forget the last node they destroyed. I added <strong>visual feedback</strong> so when a node is destroyed, the symbol of the node grows and fades out, emphasizing which next moves are valid (since the symbol determines the direction of the next valid move).
-          Players reported <strong>significantly less frustration</strong> after this change.</li>
+          Players reported significantly less frustration after this change.</li>
       </ul>
 
       <a class="more-link" href="nodestrike.html">More about Node Strike →</a>
@@ -148,10 +148,12 @@
       <p class="skill-tags">Player movement, combat attacks, chaining moves</p>
 
       <h4 class="tech-art-heading">Example: Dual-Purpose Movement/Combat Mechanics</h4>
-      <div class="gif-row one">
-        <img src="Gifs/broken-peaces-20-28s.gif" alt="Broken Peaces gameplay" loading="lazy">
+      <div class="gif-row">
+        <img src="Gifs/broken-peaces-20-28s.gif" alt="Broken Peaces finished gameplay" loading="lazy">
+        <img src="Gifs/BPv2_rooftop-fight.gif" alt="Broken Peaces beta: rooftop fight" loading="lazy">
+        <img src="Images/Art/BrokenPeacesChina.png" alt="Broken Peaces city environment" loading="lazy">
       </div>
-      <p>For Broken Peaces, I was tasked with designing 3 versatile <strong>movement mechanics</strong> that also served as <strong>combat options</strong>. These mechanics were:</p>
+      <p>For Broken Peaces, I was tasked with designing 3 versatile <strong>movement mechanics</strong> that also served as combat options. These mechanics were:</p>
       <ol class="skill-list">
         <li><strong>Dash attack:</strong> the player can aim and zip through the air, killing enemies they pass through.</li>
         <li><strong>Rocket launcher:</strong> the player can shoot rockets to attack and propel themselves backwards.</li>
@@ -159,12 +161,12 @@
       </ol>
 
       <h4 class="tech-art-heading">Changes Made During Playtesting</h4>
-      <p>I designed levels to showcase these mechanics, but also tweaked each one to fit with the others based on <strong>playtester feedback</strong>. Here are some changes I made:</p>
+      <p>I designed levels to showcase these mechanics, but also tweaked each one to fit with the others based on playtester feedback. Here are some changes I made:</p>
       <ul class="skill-list">
         <li>Some players struggled to aim accurately while falling. I used <strong>time dilation</strong> to slow down time while aiming and ran several tests to find the right amount of dilation that allowed players to aim accurately but didn't abruptly stop the action of the game.</li>
-        <li>In later levels, players enjoyed <strong>chaining moves</strong> together to keep <strong>momentum</strong>. However, this could feel rigid since the dash and slam attacks used <strong>timelines</strong> for precise movement.
+        <li>In later levels, players enjoyed <strong>chaining moves</strong> together to keep momentum. However, this could feel rigid since the dash and slam attacks used timelines for precise movement.
           To make chaining smoother, I added <strong>character physics impulses</strong> after timeline movement so that players would feel like energy was conserved.</li>
-        <li>Players who had never seen mechanics like the ones I designed struggled to understand how to use them. I designed the beginning of each level so that players could use the mechanics in a <strong>safe space</strong> and would have to <strong>prove their understanding</strong> before moving on.
+        <li>Players who had never seen mechanics like the ones I designed struggled to understand how to use them. I designed the beginning of each level so that players could use the mechanics in a safe space and would have to prove their understanding before moving on.
           For example, the beginning of the first level has a gap that must be dashed over, but a box between the two buildings prevents you from taking fall damage if you miss and lets you jump back onto the first platform to try again.</li>
       </ul>
 
@@ -177,17 +179,19 @@
       <p class="skill-tags">Environmental puzzles, interactive level design</p>
 
       <h4 class="tech-art-heading">Example: Interactive Elements in Level Design</h4>
-      <div class="gif-row one">
+      <div class="gif-row">
         <img src="Gifs/innerdemons.gif" alt="The Inner Demons gameplay" loading="lazy">
+        <img src="Images/Art/InnerDemonsWide.jpg" alt="The Inner Demons environment" loading="lazy">
+        <img src="Images/Art/InnerDemons2.jpg" alt="The Inner Demons environment" loading="lazy">
       </div>
       <p>For The Inner Demons, I designed <strong>environmental puzzles</strong> that required the player to demonstrate their understanding of the space.
         Interactable objects in the level included keys and locks, dark energy blocking doorways, and switches that open and close gates elsewhere in the level.
-        To create all of these elements, I built an <strong>interaction interface</strong> where interactable objects trigger an interaction function that can be <strong>overridden with custom behavior</strong> (e.g. adding a key to the player's inventory or opening gates).</p>
+        To create all of these elements, I built an <strong>interaction interface</strong> where interactable objects trigger an interaction function that can be overridden with custom behavior (e.g. adding a key to the player's inventory or opening gates).</p>
 
       <h4 class="tech-art-heading">Changes Made During Playtesting</h4>
       <ul class="skill-list">
-        <li>Players sometimes struggled to see interactable elements due to the unique <strong>camera system</strong>. I added an indicator on the <strong>compass</strong> to show which rooms had interactable elements.</li>
-        <li>Some players didn't realize anything changed when they flipped a switch. I designed the level so that the first time a switch is flipped, the player sees a gate open and hears a <strong>distinct sound</strong>.
+        <li>Players sometimes struggled to see interactable elements due to the unique <strong>camera system</strong>. I added an indicator on the compass to show which rooms had interactable elements.</li>
+        <li>Some players didn't realize anything changed when they flipped a switch. I designed the level so that the first time a switch is flipped, the player sees a gate open and hears a distinct sound.
           When a switch is flipped that opens a gate in another room, the same sound plays to indicate that a gate has been opened.</li>
       </ul>
 
@@ -200,16 +204,18 @@
       <p class="skill-tags">Combat level design, dynamic battlefields</p>
 
       <h4 class="tech-art-heading">Example: Designing Dynamic Combat Spaces</h4>
-      <div class="gif-row one">
+      <div class="gif-row">
         <img src="Gifs/hanhee1.gif" alt="Terminal V gameplay" loading="lazy">
+        <img src="Images/ss_c26ba4ecfa49aed969d340c4d8822034fa1cc249.600x338.jpg" alt="Terminal V combat space" loading="lazy">
+        <img src="Images/ss_24bc33ee7c980a958b8a0e7a8d928ee4cb1b96d6.600x338.jpg" alt="Terminal V combat space" loading="lazy">
       </div>
-      <p>For Terminal V, I designed <strong>combat spaces</strong> that required players to juggle <strong>environmental hazards</strong> and enemy attacks.
-        The third level includes <strong>moving platforms</strong> that the player must jump on to reach enemies. These platforms can also be used to dodge attacks.
+      <p>For Terminal V, I designed combat spaces that required players to juggle environmental hazards and enemy attacks.
+        The third level includes moving platforms that the player must jump on to reach enemies. These platforms can also be used to dodge attacks.
         The fourth level takes place on a moving train and requires the player to jump over railroad supports.</p>
 
       <h4 class="tech-art-heading">Changes Made During Playtesting</h4>
       <ul class="skill-list">
-        <li>Players struggled to know where they would land due to the camera angle. I moved the camera to a <strong>top-down angle</strong> whenever the player is in the air.
+        <li>Players struggled to know where they would land due to the camera angle. I moved the camera to a top-down angle whenever the player is in the air.
           <strong>Missed jumps reduced by about 50%</strong> after this change.</li>
         <li>Players felt like they were still hit by supports even when they jumped. I shrunk the <strong>hitbox</strong> so players never feel like they've been hit unfairly.</li>
       </ul>
@@ -229,12 +235,12 @@
         <img src="Gifs/SAR3.gif" alt="Sunshine and Rainbows gameplay" loading="lazy">
       </div>
       <p>For Sunshine and Rainbows, I built a <strong>room-based objective system</strong> where other designers could set their own <strong>win conditions without code</strong>.
-        To give the feeling of an increasing high that scaled with the player's progress, I subtly increased the player's <strong>movement variable</strong> with each room they completed.
+        To give the feeling of an increasing high that scaled with the player's progress, I subtly increased the player's movement variable with each room they completed.
         This kept the energy high throughout the entire game.</p>
 
       <h4 class="tech-art-heading">Changes Made During Playtesting</h4>
       <ul class="skill-list">
-        <li>One room required the player to navigate a maze and kill an enemy at the end of it. After this level frustrated players, I switched the win condition to involve <strong>collectables</strong> using the room-based objective system.</li>
+        <li>One room required the player to navigate a maze and kill an enemy at the end of it. After this level frustrated players, I switched the win condition to involve collectables using the room-based objective system.</li>
       </ul>
 
       <a class="more-link" href="sar.html">More about Sunshine and Rainbows →</a>
@@ -251,12 +257,12 @@
         <img src="Gifs/Reflection11.gif" alt="The Reflection gameplay" loading="lazy">
         <img src="Gifs/Reflection17.gif" alt="The Reflection gameplay" loading="lazy">
       </div>
-      <p>The levels in The Reflection explore <strong>retro-reflective geometry</strong>. The player can jump into a reflective plane to enter an <strong>inverted version of the level</strong>,
-        leading to interesting <strong>combat and platforming</strong> situations.</p>
+      <p>The levels in The Reflection explore <strong>retro-reflective geometry</strong>. The player can jump into a reflective plane to enter an inverted version of the level,
+        leading to interesting combat and platforming situations.</p>
 
       <h4 class="tech-art-heading">Changes Made During Playtesting</h4>
       <ul class="skill-list">
-        <li>In the first level, many players struggled to understand the reflection mechanic. To teach the player, I created a <strong>tutorial level</strong> that shows the level from a <strong>side-scrolling view</strong> and requires the player to use the reflection mechanic to reach the end.</li>
+        <li>In the first level, many players struggled to understand the reflection mechanic. To teach the player, I created a <strong>tutorial level</strong> that shows the level from a side-scrolling view and requires the player to use the reflection mechanic to reach the end.</li>
       </ul>
 
       <a class="more-link" href="thereflection.html">More about The Reflection →</a>
