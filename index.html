@@ -69,10 +69,14 @@
     <div class="project-grid">
       <article class="project-card skills-card">
         <h3><a class="card-link" href="design-skills.html">Game Design Skills and Examples</a></h3>
-        <div class="card-gifs">
-          <img src="Gifs/Nodestrikeaction.gif" alt="Node Strike puzzle-combat gameplay">
-          <img src="Gifs/broken-peaces-20-28s.gif" alt="Broken Peaces gameplay">
-          <img src="Gifs/Reflection11.gif" alt="The Reflection level design">
+        <!-- Tiles cycle through every GIF from the skills page (see script at the bottom) -->
+        <div class="skills-rotator" aria-hidden="true">
+          <div class="rotator-tile"><img class="on" src="Gifs/Nodestrikeaction.gif" alt=""><img alt=""></div>
+          <div class="rotator-tile"><img class="on" src="Gifs/broken-peaces-20-28s.gif" alt=""><img alt=""></div>
+          <div class="rotator-tile"><img class="on" src="Gifs/Reflection11.gif" alt=""><img alt=""></div>
+          <div class="rotator-tile"><img class="on" src="Gifs/SAR1.gif" alt=""><img alt=""></div>
+          <div class="rotator-tile"><img class="on" src="Gifs/innerdemons.gif" alt=""><img alt=""></div>
+          <div class="rotator-tile"><img class="on" src="Gifs/hanhee1.gif" alt=""><img alt=""></div>
         </div>
         <p class="card-subtitle">Mechanic design, level design, playtesting and iteration</p>
       </article>
@@ -86,7 +90,7 @@
           <iframe data-src="https://store.steampowered.com/widget/3639030/" title="Node Strike: Procedurally Generated Puzzle-Combat (solo project)" tabindex="-1"></iframe>
         </div>
         <ul class="card-bullets">
-          <li>Designed and programmed a procedural puzzle generation algorithm</li>
+          <li>Designed and programmed a <strong>procedural puzzle generation algorithm</strong></li>
           <li>Grey-boxed, tested, and iterated on 22 levels (balancing pacing and difficulty curves)</li>
           <li>Created 12 enemy types including 5 multi-phase boss fights</li>
           <li>Implemented environmental puzzles and platforming mechanics</li>
@@ -106,9 +110,9 @@
           </div>
         </div>
         <ul class="card-bullets">
-          <li>Led a team of 5 (including a concept artist, 3D artist, animator, and programmer) to win 1st Place at UCLA's 2026 Fiat Ludum Game Jam</li>
+          <li>Led a team of 5 (including a concept artist, 3D artist, animator, and programmer) to win <strong>1st Place</strong> at UCLA's 2026 Fiat Ludum Game Jam</li>
           <li>Designed 3 multi-section levels that each introduce new movement mechanics</li>
-          <li>Designed and programmed unique dual-purpose abilities that each double as a platforming and combat option</li>
+          <li>Designed and programmed unique <strong>dual-purpose abilities</strong> that each double as a platforming and combat option</li>
           <li>Wrote a deep narrative about potential global effects of nuclear war</li>
         </ul>
       </article>
@@ -121,7 +125,7 @@
           </div>
         </div>
         <ul class="card-bullets">
-          <li>Developed an objective system that allowed other designers to implement custom win conditions without code</li>
+          <li>Developed an <strong>objective system</strong> that allowed other designers to implement custom win conditions without code</li>
           <li>Designed 4 enemy encounters with multiple objectives and hazards</li>
           <li>Designed a reality switching system that switches out all nodes and materials</li>
         </ul>
@@ -159,8 +163,8 @@
           </div>
         </div>
         <ul class="card-bullets">
-          <li>Created a complex cinematic camera system that dynamically cuts to frame the action</li>
-          <li>Built level building tools to help me create rooms, doorways, and hallways</li>
+          <li>Created a complex <strong>cinematic camera system</strong> that dynamically cuts to frame the action</li>
+          <li>Built <strong>level building tools</strong> to help me create rooms, doorways, and hallways</li>
           <li>Designed a horror game environment with set pieces, hazards, environmental puzzles, and a stalker enemy</li>
           <li>Was featured in the 2023 Game Devs of Color Expo</li>
         </ul>
@@ -179,7 +183,7 @@
         <ul class="card-bullets">
           <li>Created 2 mouse-based movement schemes that explore speedster movement mechanics</li>
           <li>Designed 5 levels to introduce properties of the movement scheme</li>
-          <li>Won 2nd Place at the 2023 Congressional App Challenge for District 36</li>
+          <li>Won <strong>2nd Place</strong> at the 2023 Congressional App Challenge for District 36</li>
         </ul>
       </article>
 
@@ -189,7 +193,7 @@
           <iframe data-src="https://store.steampowered.com/widget/1922540/" title="The Reflection (solo project)" tabindex="-1"></iframe>
         </div>
         <ul class="card-bullets">
-          <li>Created a retroreflective system that replicates all geometry, enemy movement, and projectiles upside down under a plane of water</li>
+          <li>Created a <strong>retroreflective system</strong> that replicates all geometry, enemy movement, and projectiles upside down under a plane of water</li>
           <li>Implemented collectibles and stage hazards that require the player to travel into the reflection</li>
           <li>Designed 10 levels with platforming/combat challenge that take advantage of the reflection mechanic</li>
         </ul>
@@ -307,6 +311,58 @@
           }
         }, 250);
       });
+    })();
+  </script>
+  <script>
+    // Game Design Skills card: each tile crossfades to another GIF from the skills page in turn
+    (function () {
+      var tiles = Array.prototype.slice.call(document.querySelectorAll('.skills-rotator .rotator-tile'));
+      if (!tiles.length) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var pool = [
+        'Nodestrikeaction.gif', 'NSv1_slash-chase.gif', 'NSv1_sword-fight.gif',
+        'broken-peaces-20-28s.gif', 'BPv2_rooftop-fight.gif',
+        'innerdemons.gif', 'hanhee1.gif',
+        'SAR1.gif', 'SAR2.gif', 'SAR3.gif',
+        'Reflection10.gif', 'Reflection11.gif', 'Reflection17.gif'
+      ];
+      var visible = true, busy = false, lastTile = -1;
+
+      function shown() {
+        return tiles.map(function (t) {
+          var img = t.querySelector('img.on');
+          return img ? img.getAttribute('src').replace('Gifs/', '') : '';
+        });
+      }
+
+      function step() {
+        if (!visible || busy || document.hidden) return;
+        var current = shown();
+        var choices = pool.filter(function (g) { return current.indexOf(g) === -1; });
+        if (!choices.length) return;
+        var i;
+        do { i = Math.floor(Math.random() * tiles.length); } while (i === lastTile && tiles.length > 1);
+        lastTile = i;
+        var tile = tiles[i];
+        var on = tile.querySelector('img.on');
+        var off = on === tile.children[0] ? tile.children[1] : tile.children[0];
+        var next = choices[Math.floor(Math.random() * choices.length)];
+        busy = true;
+        off.onload = function () {
+          off.classList.add('on');
+          on.classList.remove('on');
+          busy = false;
+        };
+        off.onerror = function () { busy = false; };
+        off.src = 'Gifs/' + next;
+      }
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          visible = entries[0].isIntersecting;
+        }).observe(document.querySelector('.skills-rotator'));
+      }
+      setInterval(step, 1800);
     })();
   </script>
 </body>
