@@ -1244,3 +1244,18 @@ p {
     transform: none !important;
     transition: none !important;
 }
+/* ---------- Home page: Game Design Skills card ---------- */
+.project-card.skills-card {
+    margin-top: 60px;
+}
+
+.project-card.skills-card::after {
+    content: "View Design Skills and Examples →";
+}
+
+.project-card .card-subtitle {
+    margin: 18px auto 0 auto;
+    color: #cccccc;
+    font-size: 20px;
+    letter-spacing: 1px;
+}
